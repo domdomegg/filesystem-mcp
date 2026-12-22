@@ -35,6 +35,16 @@ describe('str_replace tool', () => {
 		expect(content).toBe('hello universe');
 	});
 
+	it('inserts new_str literally, even if it contains $ patterns', async () => {
+		const testFile = path.join(tmpDir, 'test.txt');
+		await fs.writeFile(testFile, 'hello world');
+
+		await callWithValidation(inputSchema, handler, {path: testFile, old_str: 'world', new_str: '$& $$ $` $\''});
+
+		const content = await fs.readFile(testFile, 'utf-8');
+		expect(content).toBe('hello $& $$ $` $\'');
+	});
+
 	it('deletes string when new_str omitted', async () => {
 		const testFile = path.join(tmpDir, 'test.txt');
 		await fs.writeFile(testFile, 'hello world');
