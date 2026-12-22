@@ -4,6 +4,7 @@ import * as fs from 'node:fs/promises';
 import {jsonResult} from '../utils/response.js';
 import {expandPath} from '../utils/paths.js';
 import {strictSchemaWithAliases} from '../utils/schema.js';
+import {writeFileAtomic} from '../utils/write-file.js';
 
 const description = `Insert text at a specific line in a file.
 
@@ -67,7 +68,7 @@ export function registerInsert(server: McpServer): void {
 			lines.splice(insertLine, 0, ...insertLines);
 
 			const newContent = lines.join('\n');
-			await fs.writeFile(targetPath, newContent, 'utf-8');
+			await writeFileAtomic(targetPath, newContent);
 
 			return jsonResult({
 				success: true,

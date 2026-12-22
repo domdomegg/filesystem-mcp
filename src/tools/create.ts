@@ -5,6 +5,7 @@ import * as path from 'node:path';
 import {jsonResult} from '../utils/response.js';
 import {expandPath} from '../utils/paths.js';
 import {strictSchemaWithAliases} from '../utils/schema.js';
+import {writeFileAtomic} from '../utils/write-file.js';
 
 const description = `Create or overwrite a file with the specified content.
 
@@ -41,7 +42,7 @@ export function registerCreate(server: McpServer): void {
 			await fs.mkdir(dir, {recursive: true});
 
 			// Write the file
-			await fs.writeFile(targetPath, content, 'utf-8');
+			await writeFileAtomic(targetPath, content);
 
 			return jsonResult({
 				success: true,
