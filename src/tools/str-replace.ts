@@ -4,6 +4,7 @@ import * as fs from 'node:fs/promises';
 import {jsonResult} from '../utils/response.js';
 import {expandPath} from '../utils/paths.js';
 import {strictSchemaWithAliases} from '../utils/schema.js';
+import {writeFileAtomic} from '../utils/write-file.js';
 
 const description = `Replace an exact string in a file.
 
@@ -70,7 +71,7 @@ export function registerStrReplace(server: McpServer): void {
 
 			// Replace
 			const newContent = content.replace(oldStr, newStr);
-			await fs.writeFile(targetPath, newContent, 'utf-8');
+			await writeFileAtomic(targetPath, newContent);
 
 			return jsonResult({
 				success: true,
