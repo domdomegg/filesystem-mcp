@@ -69,7 +69,7 @@ export function registerStrReplace(server: McpServer): void {
 			}
 
 			// Replace
-			const newContent = content.replace(oldStr, newStr);
+			const newContent = content.replace(oldStr, () => newStr); // A function, so that $ patterns in newStr are kept as is
 			await fs.writeFile(targetPath, newContent, 'utf-8');
 
 			return jsonResult({
